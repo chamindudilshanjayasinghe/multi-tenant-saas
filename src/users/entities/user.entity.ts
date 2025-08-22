@@ -1,17 +1,16 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne } from 'typeorm';
-import { Tenant } from '../../tenant/entities/tenant.entity';
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { Document } from 'mongoose';
 
-@Entity()
-export class User {
-  @PrimaryGeneratedColumn()
-  id: number;
-
-  @Column({ unique: true })
+@Schema()
+export class User extends Document {
+  @Prop({ unique: true })
   email: string;
 
-  @Column()
+  @Prop()
   password: string;
 
-  @ManyToOne(() => Tenant, (tenant) => tenant.users)
-  tenant: Tenant;
+  @Prop()
+  tenantId: string;
 }
+
+export const UserSchema = SchemaFactory.createForClass(User);

@@ -1,26 +1,26 @@
 import { Injectable } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { InjectModel } from '@nestjs/mongoose';
+import { Model } from 'mongoose';
 import { Tenant } from './entities/tenant.entity';
 
 
 @Injectable()
 export class TenantsService {
   constructor(
-    @InjectRepository(Tenant)
-    private tenantsRepository: Repository<Tenant>,
+    @InjectModel(Tenant.name)
+    private tenantModel: Model<Tenant>,
   ) {}
 
   async create(name: string) {
-    const tenant = this.tenantsRepository.create({ name });
-    return this.tenantsRepository.save(tenant);
+    const tenant = new this.tenantModel({ name });
+    return tenant.save();
   }
 
   async findAll() {
-    return this.tenantsRepository.find();
+    return this.tenantModel.find();
   }
 
-  async findOne(id: number) {
-    return this.tenantsRepository.findOne({ where: { id } });
+  async findOne(id: string) {
+    return this.tenantModel.findById(id);
   }
 }

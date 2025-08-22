@@ -13,7 +13,7 @@ export class ProjectsController {
   }
 
   @Get(':id')
-  async findOne(@Param('id') id: number, @Request() req) {
+  async findOne(@Param('id') id: string, @Request() req) {
     return this.projectsService.findOneByTenant(id, req.user.tenantId);
   }
 
@@ -28,12 +28,12 @@ export class ProjectsController {
   }
 
   @Put(':id')
-  async update(@Param('id') id: number, @Body() body: any, @Request() req) {
+  async update(@Param('id') id: string, @Body() body: any, @Request() req) {
     return this.projectsService.update(id, req.user.tenantId, body);
   }
 
   @Delete(':id')
-  async remove(@Param('id') id: number, @Request() req) {
+  async remove(@Param('id') id: string, @Request() req) {
     return this.projectsService.remove(id, req.user.tenantId);
   }
 }

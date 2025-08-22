@@ -1,21 +1,19 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne } from 'typeorm';
-import { Tenant } from '../../tenant/entities/tenant.entity';
-import { User } from '../../users/entities/user.entity';
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import { Document } from 'mongoose';
 
-@Entity()
-export class Project {
-  @PrimaryGeneratedColumn()
-  id: number;
-
-  @Column()
+@Schema()
+export class Project extends Document {
+  @Prop()
   name: string;
 
-  @Column({ nullable: true })
+  @Prop()
   description: string;
 
-  @ManyToOne(() => Tenant, (tenant) => tenant.id)
-  tenant: Tenant;
+  @Prop()
+  tenantId: string;
 
-  @ManyToOne(() => User, (user) => user.id)
-  owner: User;
+  @Prop()
+  ownerId: string;
 }
+
+export const ProjectSchema = SchemaFactory.createForClass(Project);
